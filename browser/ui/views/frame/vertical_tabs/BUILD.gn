@@ -31,6 +31,7 @@ source_set("vertical_tabs") {
     "//brave/browser/ui:ui_features",
     "//brave/browser/ui/tabs:tabs_public",
     "//brave/browser/ui/views/frame",
+    "//brave/browser/ui/views/workspaces",
     "//brave/components/constants",
     "//brave/components/vector_icons",
     "//chrome/app:command_ids",

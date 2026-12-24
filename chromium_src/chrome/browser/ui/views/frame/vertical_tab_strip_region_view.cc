@@ -5,7 +5,9 @@
 
 #include "chrome/browser/ui/views/frame/vertical_tab_strip_region_view.h"
 
+#include <memory>
 #include <string_view>
+#include <utility>
 
 #include "base/feature_list.h"
 #include "base/functional/bind.h"
@@ -42,6 +44,10 @@ base::CallbackListSubscription BraveObserveVerticalTabFullscreen(
     BrowserWindowInterface* browser,
     base::RepeatingClosure closure);
 
+// Defined in //brave/browser/ui/views/workspaces/spaces_bar_view.cc.
+std::unique_ptr<views::View> BraveMaybeCreateSpacesBar(
+    BrowserWindowInterface* browser);
+
 namespace {
 
 // Hides the whole region when it's collapsed in "hide completely" mode, and
@@ -74,6 +80,11 @@ VerticalTabStripRegionView::VerticalTabStripRegionView(
   ObserveVerticalTabOnRightPref();
   ObserveShowToggleButtonPref();
   ObserveFloatingMode();
+
+  if (std::unique_ptr<views::View> spaces_bar =
+          BraveMaybeCreateSpacesBar(browser_view->browser())) {
+    content_area_view_->AddChildView(std::move(spaces_bar));
+  }
 }
 
 VerticalTabStripRegionView::~VerticalTabStripRegionView() = default;

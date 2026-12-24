@@ -13,6 +13,8 @@
 #include "base/functional/bind.h"
 #include "base/types/to_address.h"
 #include "base/unguessable_token.h"
+#include "brave/browser/ui/flow_mode/auto_archive_controller.h"
+#include "brave/browser/ui/flow_mode/flow_mode_features.h"
 #include "brave/browser/ui/peek/buildflags/buildflags.h"
 #include "brave/browser/ui/screenshot/screenshot_controller.h"
 #include "brave/browser/ui/sidebar/sidebar_controller.h"
@@ -45,6 +47,7 @@
 #include "chrome/browser/ui/exclusive_access/fullscreen_controller.h"
 #include "chrome/browser/ui/tabs/features.h"
 #include "chrome/browser/ui/views/frame/browser_view.h"
+#include "components/prefs/pref_service.h"
 #include "printing/buildflags/buildflags.h"
 #include "ui/gfx/native_ui_types.h"
 
@@ -234,15 +237,25 @@ void BraveBrowserWindowFeatures::InitPostWindowConstruction() {
           base::BindRepeating(&screenshot::ShowScreenshotPreviewDialog));
 #endif
 
-  if (base::FeatureList::IsEnabled(features::kWorkspaces) &&
+  if (features::IsWorkspacesEnabled(
+          CHECK_DEREF(browser_->GetProfile()->GetPrefs())) &&
       browser_->GetType() == BrowserWindowInterface::Type::TYPE_NORMAL) {
     workspaces_bubble_controller_ =
         GetUserDataFactory().CreateInstance<WorkspacesBubbleController>(
             *browser_, browser_->GetUnownedUserDataHost());
   }
 
+  // Private windows record no history, so an archived tab would be lost.
+  if (base::FeatureList::IsEnabled(flow_mode::features::kFlowMode) &&
+      browser_->GetType() == BrowserWindowInterface::Type::TYPE_NORMAL &&
+      !browser_->GetProfile()->IsOffTheRecord()) {
+    auto_archive_controller_ =
+        std::make_unique<flow_mode::AutoArchiveController>(*browser_);
+  }
+
 #if BUILDFLAG(ENABLE_PEEK)
-  if (base::FeatureList::IsEnabled(peek::features::kBravePeek) &&
+  if (peek::features::IsPeekEnabled(
+          CHECK_DEREF(browser_->GetProfile()->GetPrefs())) &&
       browser_->GetType() == BrowserWindowInterface::Type::TYPE_NORMAL) {
     auto* browser_view =
         BrowserView::GetBrowserViewForBrowser(base::to_address(browser_));

@@ -5,11 +5,18 @@
 
 #include "brave/browser/workspaces/features.h"
 
+#include "brave/browser/ui/flow_mode/flow_mode_prefs.h"
+
 namespace features {
 
 // Allows saving open tabs and windows as a named workspace for later restore.
 // NOTE: Being implemented in phases.
 // See https://github.com/brave/brave-browser/issues/54738
 BASE_FEATURE(kWorkspaces, base::FEATURE_DISABLED_BY_DEFAULT);
+
+bool IsWorkspacesEnabled(const PrefService& prefs) {
+  return base::FeatureList::IsEnabled(kWorkspaces) ||
+         flow_mode::IsEnabled(prefs);
+}
 
 }  // namespace features

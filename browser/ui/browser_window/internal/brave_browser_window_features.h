@@ -37,6 +37,10 @@ namespace brave_rewards {
 class RewardsPanelCoordinator;
 }  // namespace brave_rewards
 
+namespace flow_mode {
+class AutoArchiveController;
+}  // namespace flow_mode
+
 namespace email_aliases {
 class EmailAliasesController;
 }  // namespace email_aliases
@@ -111,6 +115,8 @@ class BraveBrowserWindowFeatures {
   std::unique_ptr<screenshot::ScreenshotController> screenshot_controller_;
 
   std::unique_ptr<WorkspacesBubbleController> workspaces_bubble_controller_;
+
+  std::unique_ptr<flow_mode::AutoArchiveController> auto_archive_controller_;
 
 #if BUILDFLAG(ENABLE_PEEK)
   std::unique_ptr<PeekController> peek_controller_;

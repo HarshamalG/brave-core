@@ -8,9 +8,16 @@
 
 #include "base/feature_list.h"
 
+class PrefService;
+
 namespace features {
 
 BASE_DECLARE_FEATURE(kWorkspaces);
+
+// Whether a profile with `prefs` has workspaces, either through the feature or
+// because its user turned Flow mode on. Can change while the browser runs, but
+// WorkspaceService is only created at profile startup.
+bool IsWorkspacesEnabled(const PrefService& prefs);
 
 }  // namespace features
 

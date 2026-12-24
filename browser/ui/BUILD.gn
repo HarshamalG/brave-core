@@ -688,6 +688,7 @@ source_set("ui") {
     deps += [
       "//brave/browser/resources/tab_strip:tab_strip_resources",
       "//brave/browser/ui/darker_theme",
+      "//brave/browser/ui/flow_mode",
       "//brave/browser/ui/focus_mode",
       "//brave/browser/ui/side_panel",
       "//brave/browser/ui/views:layout_provider",

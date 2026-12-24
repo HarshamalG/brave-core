@@ -5,9 +5,7 @@
 
 #include "brave/browser/ui/peek/peek_navigation_throttle.h"
 
-#include "base/feature_list.h"
 #include "base/memory/ptr_util.h"
-#include "brave/browser/ui/peek/peek_features.h"
 #include "brave/browser/ui/peek/peek_utils.h"
 #include "brave/browser/ui/peek/public/peek_controller.h"
 #include "content/public/browser/navigation_handle.h"
@@ -16,9 +14,6 @@
 // static
 void PeekNavigationThrottle::MaybeCreateAndAdd(
     content::NavigationThrottleRegistry& registry) {
-  if (!base::FeatureList::IsEnabled(peek::features::kBravePeek)) {
-    return;
-  }
   content::NavigationHandle& handle = registry.GetNavigationHandle();
   if (handle.IsInPrimaryMainFrame() &&
       PeekController::FromPeekContents(handle.GetWebContents())) {

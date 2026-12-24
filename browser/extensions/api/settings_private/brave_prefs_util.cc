@@ -43,6 +43,10 @@
 #include "components/omnibox/browser/omnibox_prefs.h"
 #include "extensions/buildflags/buildflags.h"
 
+#if !BUILDFLAG(IS_ANDROID)
+#include "brave/browser/ui/flow_mode/flow_mode_prefs.h"
+#endif  // !BUILDFLAG(IS_ANDROID)
+
 #if BUILDFLAG(ENABLE_BRAVE_ADS)
 #include "brave/components/brave_ads/core/public/prefs/pref_names.h"
 #endif  // BUILDFLAG(ENABLE_BRAVE_ADS)
@@ -415,6 +419,10 @@ const PrefsUtil::TypedPrefMap& BravePrefsUtil::GetAllowlistedKeys() {
 #endif  // BUILDFLAG(ENABLE_PLAYLIST)
 
 #if !BUILDFLAG(IS_ANDROID)
+  (*s_brave_allowlist)[flow_mode::kFlowModeEnabled] =
+      settings_api::PrefType::kBoolean;
+  (*s_brave_allowlist)[flow_mode::kAutoArchiveAfterHours] =
+      settings_api::PrefType::kNumber;
   (*s_brave_allowlist)[brave_tabs::kSharedPinnedTab] =
       settings_api::PrefType::kBoolean;
   (*s_brave_allowlist)[brave_tabs::kTreeTabsEnabled] =

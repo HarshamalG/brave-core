@@ -20,6 +20,7 @@
 #include "brave/browser/resources/settings/grit/brave_settings_resources_map.h"
 #include "brave/browser/shell_integrations/buildflags/buildflags.h"
 #include "brave/browser/ui/commands/accelerator_service_factory.h"
+#include "brave/browser/ui/flow_mode/flow_mode_features.h"
 #include "brave/browser/ui/page_info/features.h"
 #include "brave/browser/ui/webui/settings/brave_account/brave_account_dialog_opener.h"
 #include "brave/browser/ui/webui/settings/brave_adblock_handler.h"
@@ -374,6 +375,9 @@ void BraveSettingsUI::AddResources(content::WebUIDataSource* html_source,
   html_source->AddBoolean(
       "isShowBraveShieldsInPageInfoEnabled",
       page_info::features::IsShowBraveShieldsInPageInfoEnabled());
+  html_source->AddBoolean(
+      "isFlowModeAvailable",
+      base::FeatureList::IsEnabled(flow_mode::features::kFlowMode));
   html_source->AddBoolean("isUpstreamVerticalTabsFeatureEnabled",
                           tabs::IsUpstreamVerticalTabsForceEnabled());
 }

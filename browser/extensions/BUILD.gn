@@ -188,6 +188,10 @@ source_set("extensions") {
 
     public_deps += [ ":component_loader" ]
 
+    if (!is_android) {
+      deps += [ "//brave/browser/ui/flow_mode" ]
+    }
+
     if (use_gcm_from_platform) {
       deps += [ "//components/gcm_driver" ]
     }

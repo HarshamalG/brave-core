@@ -8,9 +8,15 @@
 
 #include "base/feature_list.h"
 
+class PrefService;
+
 namespace peek::features {
 
 BASE_DECLARE_FEATURE(kBravePeek);
+
+// Whether windows of a profile with `prefs` get Peek, either through the
+// feature or because the user turned Flow mode on.
+bool IsPeekEnabled(const PrefService& prefs);
 
 }  // namespace peek::features
 

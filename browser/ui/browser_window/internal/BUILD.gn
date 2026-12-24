@@ -32,6 +32,7 @@ source_set("internal") {
     "//chrome/browser/profiles:profile",
     "//chrome/browser/tab_group_sync:factories",
     "//chrome/browser/ui/browser_window",
+    "//components/prefs",
     "//printing/buildflags",
     "//ui/base/unowned_user_data",
   ]
@@ -61,6 +62,8 @@ source_set("internal") {
 
   if (!is_android) {
     deps += [
+      "//brave/browser/ui/flow_mode",
+      "//brave/browser/ui/flow_mode:auto_archive",
       "//brave/browser/ui/focus_mode",
       "//brave/browser/ui/screenshot",
       "//brave/browser/ui/tabs:tab_menu",

@@ -8,6 +8,7 @@
 #include <memory>
 #include <optional>
 
+#include "base/check_deref.h"
 #include "base/feature_list.h"
 #include "base/functional/bind.h"
 #include "brave/browser/ui/tabs/brave_tab_prefs.h"
@@ -325,13 +326,14 @@ void BraveHorizontalTabStripRegionView::CreateScrollButtonsIfNeeded() {
 }
 
 void BraveHorizontalTabStripRegionView::CreateWorkspaceButtonIfNeeded() {
-  // Only show the spaces button if the feature is enabled and this is a regular
+  // Only show the spaces button if workspaces are enabled and this is a regular
   // browser window (not private, not PWA/popup/PIP/etc).
-  if (!base::FeatureList::IsEnabled(features::kWorkspaces)) {
+  auto* bwi = tab_strip_->GetBrowserWindowInterface();
+  if (!features::IsWorkspacesEnabled(
+          CHECK_DEREF(bwi->GetProfile()->GetPrefs()))) {
     return;
   }
 
-  auto* bwi = tab_strip_->GetBrowserWindowInterface();
   if (bwi->GetType() != BrowserWindowInterface::Type::TYPE_NORMAL ||
       bwi->GetProfile()->IsOffTheRecord()) {
     return;

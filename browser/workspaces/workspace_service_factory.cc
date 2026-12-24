@@ -7,6 +7,7 @@
 
 #include <memory>
 
+#include "base/check_deref.h"
 #include "brave/browser/workspaces/features.h"
 #include "brave/browser/workspaces/pref_names.h"
 #include "brave/browser/workspaces/workspace_service.h"
@@ -14,6 +15,7 @@
 #include "chrome/browser/profiles/profile_selections.h"
 #include "chrome/browser/ui/browser_manager_service_factory.h"
 #include "components/pref_registry/pref_registry_syncable.h"
+#include "components/prefs/pref_service.h"
 
 // static
 WorkspaceServiceFactory* WorkspaceServiceFactory::GetInstance() {
@@ -48,11 +50,11 @@ WorkspaceServiceFactory::~WorkspaceServiceFactory() = default;
 std::unique_ptr<KeyedService>
 WorkspaceServiceFactory::BuildServiceInstanceForBrowserContext(
     content::BrowserContext* context) const {
-  if (!base::FeatureList::IsEnabled(features::kWorkspaces)) {
+  Profile* profile = Profile::FromBrowserContext(context);
+  if (!features::IsWorkspacesEnabled(CHECK_DEREF(profile->GetPrefs()))) {
     return nullptr;
   }
 
-  Profile* profile = Profile::FromBrowserContext(context);
   return std::make_unique<WorkspaceService>(*profile);
 }
 

@@ -281,6 +281,33 @@
   <message name="IDS_SETTINGS_APPEARANCE_SETTINGS_BRAVE_SCROLLABLE_HORIZONTAL_TAB_STRIP" desc="Title for toggle that enables scrolling the horizontal tab strip when many tabs are open">
     Use scrollable tab strip
   </message>
+  <message name="IDS_SETTINGS_APPEARANCE_SETTINGS_FLOW_MODE" desc="The label of a toggle that turns on Flow mode, a bundle of tab management features. 'Flow mode' is the name of the feature." formatter_data="webui=BraveSettings">
+    Flow mode
+  </message>
+  <message name="IDS_SETTINGS_APPEARANCE_SETTINGS_FLOW_MODE_SUBLABEL" desc="The sub-label of the toggle that turns on Flow mode. Spaces are named sets of tabs the user can switch between." formatter_data="webui=BraveSettings">
+    Organize tabs into Spaces and Shift+click links to preview them. Restart Brave to apply changes.
+  </message>
+  <message name="IDS_SETTINGS_APPEARANCE_SETTINGS_AUTO_ARCHIVE_TABS" desc="The label of a dropdown menu for choosing how long a tab can go unused before Brave closes it automatically. The options are 'Never' and lengths of time such as '12 hours'." formatter_data="webui=BraveSettings">
+    Archive inactive tabs
+  </message>
+  <message name="IDS_SETTINGS_APPEARANCE_SETTINGS_AUTO_ARCHIVE_TABS_SUBLABEL" desc="The sub-label of the dropdown menu for choosing how long a tab can go unused before Brave closes it automatically." formatter_data="webui=BraveSettings">
+    Closes tabs you haven't used for this long. You can reopen them from your history. Pinned tabs and tab groups stay open.
+  </message>
+  <message name="IDS_SETTINGS_APPEARANCE_SETTINGS_AUTO_ARCHIVE_TABS_NEVER" desc="Option of the dropdown menu for archiving inactive tabs: tabs are never closed automatically." formatter_data="webui=BraveSettings">
+    Never
+  </message>
+  <message name="IDS_SETTINGS_APPEARANCE_SETTINGS_AUTO_ARCHIVE_TABS_12_HOURS" desc="Option of the dropdown menu for archiving inactive tabs: tabs are closed after 12 hours without use." formatter_data="webui=BraveSettings">
+    After 12 hours
+  </message>
+  <message name="IDS_SETTINGS_APPEARANCE_SETTINGS_AUTO_ARCHIVE_TABS_1_DAY" desc="Option of the dropdown menu for archiving inactive tabs: tabs are closed after 1 day without use." formatter_data="webui=BraveSettings">
+    After 1 day
+  </message>
+  <message name="IDS_SETTINGS_APPEARANCE_SETTINGS_AUTO_ARCHIVE_TABS_7_DAYS" desc="Option of the dropdown menu for archiving inactive tabs: tabs are closed after 7 days without use." formatter_data="webui=BraveSettings">
+    After 7 days
+  </message>
+  <message name="IDS_SETTINGS_APPEARANCE_SETTINGS_AUTO_ARCHIVE_TABS_30_DAYS" desc="Option of the dropdown menu for archiving inactive tabs: tabs are closed after 30 days without use." formatter_data="webui=BraveSettings">
+    After 30 days
+  </message>
   <message name="IDS_SETTINGS_APPEARANCE_SETTINGS_BRAVE_SHARED_PINNED_TAB" desc="The label name of a toggle button for Shared Pinned Tab feature">
     Shared pinned tabs
   </message>

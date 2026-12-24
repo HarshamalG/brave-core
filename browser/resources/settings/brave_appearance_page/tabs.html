@@ -5,9 +5,34 @@
   id="tabs"
   page-title="$i18n{appearanceSettingsTabsSection}">
 
+<!-- Flow mode -->
+<template is="dom-if" if="[[isFlowModeAvailable_()]]">
+  <settings-toggle-button
+    pref-key="brave.flow_mode.enabled"
+    class="cr-row first"
+    label="$i18n{appearanceSettingsFlowMode}"
+    sub-label="$i18n{appearanceSettingsFlowModeSubLabel}">
+  </settings-toggle-button>
+  <template is="dom-if" if="[[flowModeEnabledPref_.value]]">
+    <div class="cr-row settings-box">
+      <div class="flex">
+        <div class="label">$i18n{appearanceSettingsAutoArchiveTabs}</div>
+        <div class="secondary label">
+          $i18n{appearanceSettingsAutoArchiveTabsSubLabel}
+        </div>
+      </div>
+      <settings-dropdown-menu
+        label="$i18n{appearanceSettingsAutoArchiveTabs}"
+        pref-key="brave.flow_mode.auto_archive_after_hours"
+        menu-options="[[autoArchiveOptions_]]">
+      </settings-dropdown-menu>
+    </div>
+  </template>
+</template>
+
 <!-- Vertical Tab strip -->
 <settings-toggle-button
-  class="cr-row first"
+  class$="cr-row [[getVerticalTabsRowClass_()]]"
   pref-key="[[verticalTabsEnabledPrefKey_]]"
   label="$i18n{appearanceSettingsTabsUseVerticalTabs}"
   no-set-pref

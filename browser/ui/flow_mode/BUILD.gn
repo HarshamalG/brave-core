@@ -1,0 +1,86 @@
+# Copyright (c) 2026 The Brave Authors. All rights reserved.
+# This Source Code Form is subject to the terms of the Mozilla Public
+# License, v. 2.0. If a copy of the MPL was not distributed with this file,
+# You can obtain one at https://mozilla.org/MPL/2.0/.
+
+assert(!is_android)
+
+# Prefs and the feature flag. Kept free of //chrome dependencies so that
+# anything can ask whether Flow mode is on.
+source_set("flow_mode") {
+  sources = [
+    "flow_mode_features.cc",
+    "flow_mode_features.h",
+    "flow_mode_prefs.cc",
+    "flow_mode_prefs.h",
+  ]
+
+  public_deps = [ "//base" ]
+
+  deps = [ "//components/prefs" ]
+}
+
+source_set("auto_archive") {
+  sources = [
+    "auto_archive_controller.cc",
+    "auto_archive_controller.h",
+    "auto_archive_utils.cc",
+    "auto_archive_utils.h",
+  ]
+
+  public_deps = [ "//base" ]
+
+  deps = [
+    ":flow_mode",
+    "//chrome/browser/profiles:profile",
+    "//chrome/browser/ui/browser_window",
+    "//chrome/browser/ui/tabs:tab_enums",
+    "//chrome/browser/ui/tabs:tab_strip",
+    "//chrome/browser/ui/tabs/alert:tab_alert",
+    "//components/prefs",
+    "//components/tabs:public",
+    "//content/public/browser",
+  ]
+}
+
+source_set("unit_tests") {
+  testonly = true
+
+  sources = [
+    "auto_archive_utils_unittest.cc",
+    "flow_mode_prefs_unittest.cc",
+  ]
+
+  deps = [
+    ":auto_archive",
+    ":flow_mode",
+    "//base",
+    "//base/test:test_support",
+    "//components/prefs:test_support",
+    "//testing/gtest",
+  ]
+}
+
+source_set("browser_tests") {
+  testonly = true
+  defines = [ "HAS_OUT_OF_PROC_TEST_RUNNER" ]
+
+  sources = [ "auto_archive_controller_browsertest.cc" ]
+
+  deps = [
+    ":auto_archive",
+    ":flow_mode",
+    "//base",
+    "//chrome/browser/profiles:profile",
+    "//chrome/browser/ui:browser_tabstrip",
+    "//chrome/browser/ui/browser_window",
+    "//chrome/browser/ui/tabs:tab_strip",
+    "//chrome/test:test_support",
+    "//chrome/test/base:in_process_browser_test",
+    "//components/prefs",
+    "//components/tabs:public",
+    "//content/test:test_support",
+    "//testing/gtest",
+    "//url",
+  ]
+}

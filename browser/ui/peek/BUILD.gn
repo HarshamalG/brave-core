@@ -52,6 +52,7 @@ source_set("peek") {
 
   deps = [
     "//brave/browser:tab_helpers_header",
+    "//brave/browser/ui/flow_mode",
     "//components/prefs",
     "//content/public/common",
     "//ui/base",

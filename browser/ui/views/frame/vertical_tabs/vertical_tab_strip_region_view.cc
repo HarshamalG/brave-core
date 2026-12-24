@@ -33,6 +33,7 @@
 #include "brave/browser/ui/views/tabs/brave_new_tab_button.h"
 #include "brave/browser/ui/views/tabs/brave_tab_container.h"
 #include "brave/browser/ui/views/tabs/brave_tab_strip_layout_helper.h"
+#include "brave/browser/ui/views/workspaces/spaces_bar_view.h"
 #include "brave/components/constants/pref_names.h"
 #include "brave/components/vector_icons/vector_icons.h"
 #include "chrome/browser/profiles/profile.h"
@@ -320,6 +321,11 @@ BraveVerticalTabStripRegionView::BraveVerticalTabStripRegionView(
       base::BindRepeating(&TabStrip::NewTabButtonPressed,
                           base::Unretained(original_region_view_->tab_strip_)),
       GetShortcutTextForNewTabButton(browser_view), browser_));
+
+  if (std::unique_ptr<views::View> spaces_bar =
+          SpacesBarView::MaybeCreate(browser_)) {
+    spaces_bar_ = AddChildView(std::move(spaces_bar));
+  }
 
   resize_area_ = AddChildView(std::make_unique<ResettableResizeArea>(this));
   SetBackground(views::CreateSolidBackground(kColorToolbar));
@@ -676,7 +682,7 @@ void BraveVerticalTabStripRegionView::Layout(PassKey) {
   const int contents_view_max_height =
       contents_bounds.height() - tabs::kMarginForVerticalTabContainers -
       kNewTabButtonHeight - tabs::kMarginForVerticalTabContainers -
-      kSeparatorHeight;
+      kSeparatorHeight - GetSpacesBarHeight();
   // Using tab_container_'s preferred height because tab_strip's preferred
   // height could be 0 in tests.
   const int contents_view_preferred_height =
@@ -699,6 +705,13 @@ void BraveVerticalTabStripRegionView::Layout(PassKey) {
       gfx::Size(separator_bounds.width(), kNewTabButtonHeight));
   new_tab_button_bounds.Offset(0, tabs::kMarginForVerticalTabContainers);
   new_tab_button_->SetBoundsRect(new_tab_button_bounds);
+
+  if (spaces_bar_) {
+    const int bar_height = GetSpacesBarHeight();
+    spaces_bar_->SetBounds(contents_bounds.x(),
+                           contents_bounds.bottom() - bar_height,
+                           contents_bounds.width(), bar_height);
+  }
 
   // Put resize area, overlapped with contents.
   if (vertical_tab_on_right_.GetPrefName().empty()) {
@@ -728,6 +741,10 @@ void BraveVerticalTabStripRegionView::OnShowVerticalTabsPrefChanged() {
 void BraveVerticalTabStripRegionView::OnVerticalTabSideChanged() {
   UpdateBorder();
   PreferredSizeChanged();
+}
+
+int BraveVerticalTabStripRegionView::GetSpacesBarHeight() const {
+  return spaces_bar_ ? spaces_bar_->GetPreferredSize().height() : 0;
 }
 
 void BraveVerticalTabStripRegionView::UpdateLayout() {
@@ -951,6 +968,9 @@ void BraveVerticalTabStripRegionView::UpdateNewTabButtonVisibility() {
   original_ntb->SetVisible(!is_vertical_tabs);
   new_tab_button_->SetVisible(is_vertical_tabs);
   separator_->SetVisible(is_vertical_tabs);
+  if (spaces_bar_) {
+    spaces_bar_->SetVisible(is_vertical_tabs);
+  }
 }
 
 int BraveVerticalTabStripRegionView::GetTabStripViewportMaxHeight() const {
@@ -958,7 +978,7 @@ int BraveVerticalTabStripRegionView::GetTabStripViewportMaxHeight() const {
   // the actual viewport height.
   return GetContentsBounds().height() -
          (separator_->height() + tabs::kMarginForVerticalTabContainers) -
-         new_tab_button_->height();
+         new_tab_button_->height() - GetSpacesBarHeight();
 }
 
 void BraveVerticalTabStripRegionView::ResetExpandedWidth() {

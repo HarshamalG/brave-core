@@ -87,6 +87,34 @@ export class SettingsBraveAppearanceTabsElement extends SettingsBraveAppearanceT
           ]
         }
       },
+      autoArchiveOptions_: {
+        readOnly: true,
+        type: Array,
+        value() {
+          return [
+            {
+              value: 0,
+              name: loadTimeData.getString('appearanceSettingsAutoArchiveTabsNever'),
+            },
+            {
+              value: 12,
+              name: loadTimeData.getString('appearanceSettingsAutoArchiveTabs12Hours'),
+            },
+            {
+              value: 24,
+              name: loadTimeData.getString('appearanceSettingsAutoArchiveTabs1Day'),
+            },
+            {
+              value: 168,
+              name: loadTimeData.getString('appearanceSettingsAutoArchiveTabs7Days'),
+            },
+            {
+              value: 720,
+              name: loadTimeData.getString('appearanceSettingsAutoArchiveTabs30Days'),
+            },
+          ]
+        },
+      },
       verticalTabsToggleEnabled_: {
         type: Boolean,
         value: true,
@@ -95,6 +123,7 @@ export class SettingsBraveAppearanceTabsElement extends SettingsBraveAppearanceT
       // Mirrored from the global PrefService, purely to evaluate dom-if
       // conditions and computed bindings in this element's own template. The
       // controls themselves read/write via `pref-key` directly.
+      flowModeEnabledPref_: Object,
       verticalTabsEnabledPref_: Object,
       verticalTabsHideCompletelyWhenCollapsedPref_: Object,
       verticalTabsShowToggleButtonPref_: Object,
@@ -136,6 +165,8 @@ export class SettingsBraveAppearanceTabsElement extends SettingsBraveAppearanceT
   }>
   declare private tabTooltipModes_:
       Array<{value: number, name: string}>
+  declare private autoArchiveOptions_: Array<{value: number, name: string}>
+  declare private flowModeEnabledPref_: PrefObject<boolean>|undefined
   declare private verticalTabsToggleEnabled_: boolean
   declare private verticalTabsEnabledPref_: PrefObject<boolean>|undefined
   declare private verticalTabsHideCompletelyWhenCollapsedPref_:
@@ -156,6 +187,7 @@ export class SettingsBraveAppearanceTabsElement extends SettingsBraveAppearanceT
     this.mirrorPrefs({
       // Mirror based on which backend is active
       [this.verticalTabsEnabledPrefKey_]: 'verticalTabsEnabledPref_',
+      'brave.flow_mode.enabled': 'flowModeEnabledPref_',
       'brave.tabs.vertical_tabs_hide_completely_when_collapsed':
           'verticalTabsHideCompletelyWhenCollapsedPref_',
       'brave.tabs.vertical_tabs_show_toggle_button':
@@ -177,6 +209,15 @@ export class SettingsBraveAppearanceTabsElement extends SettingsBraveAppearanceT
     }
     chrome.send('toggleVerticalTabs')
     toggle.resetToPrefValue()
+  }
+
+  private isFlowModeAvailable_() {
+    return loadTimeData.getBoolean('isFlowModeAvailable')
+  }
+
+  // Only the section's top row goes without a separator above it.
+  private getVerticalTabsRowClass_() {
+    return this.isFlowModeAvailable_() ? '' : 'first'
   }
 
   private isSharedPinnedTabsEnabled_() {

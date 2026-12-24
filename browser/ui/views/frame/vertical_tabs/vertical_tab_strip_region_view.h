@@ -163,6 +163,9 @@ class BraveVerticalTabStripRegionView : public views::View,
   void OnShowVerticalTabsPrefChanged();
   void OnVerticalTabSideChanged();
 
+  // Height taken up by the Spaces bar, or 0 when there is none.
+  int GetSpacesBarHeight() const;
+
   void UpdateLayout();
 
   void OnCollapsedPrefChanged();
@@ -229,6 +232,9 @@ class BraveVerticalTabStripRegionView : public views::View,
 
   // New tab button created for vertical tabs
   raw_ptr<BraveNewTabButton> new_tab_button_ = nullptr;
+
+  // Switches between Spaces. Null when the window has none.
+  raw_ptr<views::View> spaces_bar_ = nullptr;
 
   raw_ptr<views::View> resize_area_ = nullptr;
   std::optional<int> resize_offset_;
